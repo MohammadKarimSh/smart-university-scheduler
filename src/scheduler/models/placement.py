@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from .time_slot import Day
 
 
-@dataclass
+@dataclass(frozen=True)
 class Placement:
     day: Day
     start_slot: int
