@@ -7,7 +7,7 @@ class SessionType(Enum):
     PRACTICAL = "Practical"
 
 
-@dataclass
+@dataclass(frozen=True)
 class Session:
     id: str
     course_id: str
