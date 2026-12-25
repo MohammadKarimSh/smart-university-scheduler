@@ -5,4 +5,4 @@ from dataclasses import dataclass
 class Course:
     id: str
     name: str
-    cohort_id: str
+    cohort_ids: list[str]

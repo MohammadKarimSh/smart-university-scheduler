@@ -4,10 +4,9 @@ from ..models.time_slot import Day
 
 
 def format_slot(slot: int) -> str:
-    minutes = 8 * 60 + 30 + slot * 60
 
-    hours = minutes // 60
-    minutes = minutes % 60
+    hours = slot // 60
+    minutes = slot % 60
 
     return f"{hours:02d}:{minutes:02d}"
 
@@ -43,27 +42,27 @@ def format_timetable(
 
         for session_id, placement in assignments.items():
 
-            if placement.day != day:
+            if placement.day != day.value:
                 continue
 
             session = sessions[session_id]
             course = courses[session.course_id]
             instructor = instructors[session.instructor_id]
-            room = rooms[placement.room_id]
+            room = rooms[placement.room]
 
-            start = format_slot(placement.start_slot)
+            start = format_slot(placement.start)
 
             end = format_slot(
-                placement.start_slot + session.duration
+                placement.start + session.duration * 60
             )
 
             rows.append([
                 day.value,
                 f"{start} - {end}",
                 course.name,
-                session.session_type.value,
-                course.cohort_id,
-                session.group_id or "All",
+                session.kind,
+                ", ".join(session.batches),
+                session.group or "All",
                 instructor.name,
                 room.name
             ])

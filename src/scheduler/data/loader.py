@@ -1,12 +1,11 @@
-
 import json
 
 from ..models.student_group import Cohort, Group
 from ..models.course import Course
 from ..models.instructor import Instructor
 from ..models.room import Room, RoomType
-from ..models.session import Session, SessionType
-from ..models.time_slot import Day
+from ..models.session import Session
+from ..models.time_slot import Day, TIME_SLOTS
 from ..models.problem import Problem
 from .sample_data import get_sample_data
 
@@ -55,8 +54,13 @@ def validate_problem(problem):
             raise ValueError("Group has invalid cohort")
 
     for course in problem.courses:
-        if course.cohort_id not in cohort_ids:
-            raise ValueError("Course has invalid cohort")
+
+        if not isinstance(course.cohort_ids, list) or not course.cohort_ids:
+            raise ValueError("Course must have cohorts")
+
+        for cohort_id in course.cohort_ids:
+            if cohort_id not in cohort_ids:
+                raise ValueError("Course has invalid cohort")
 
     courses = {
         course.id: course
@@ -79,27 +83,40 @@ def validate_problem(problem):
         if session.duration not in (2, 3):
             raise ValueError("Invalid session duration")
 
-        if session.session_type == SessionType.THEORY:
-            if session.group_id is not None:
+        if session.kind not in ("theory", "lab"):
+            raise ValueError("Invalid session kind")
+
+        if not isinstance(session.batches, list) or not session.batches:
+            raise ValueError("Session must have batches")
+
+        course = courses[session.course_id]
+
+        for batch in session.batches:
+            if batch not in course.cohort_ids:
+                raise ValueError("Invalid session batch")
+
+        if session.kind == "theory":
+
+            if session.group is not None:
                 raise ValueError("Theory cannot have a group")
 
-        if session.session_type == SessionType.PRACTICAL:
-            if session.group_id not in group_ids:
+        if session.kind == "lab":
+
+            if session.group not in group_ids:
                 raise ValueError("Invalid practical group")
 
-            group = groups[session.group_id]
-            course = courses[session.course_id]
+            group = groups[session.group]
 
-            if group.cohort_id != course.cohort_id:
+            if session.batches != [group.cohort_id]:
                 raise ValueError(
-                    "Group and course cohort mismatch"
+                    "Group and session batch mismatch"
                 )
 
     for resource in problem.instructors + problem.rooms:
         if resource.availability is not None:
             for slots in resource.availability.values():
                 for slot in slots:
-                    if type(slot) is not int or not 0 <= slot <= 8:
+                    if type(slot) is not int or slot not in TIME_SLOTS:
                         raise ValueError("Invalid time slot")
 
 
@@ -148,9 +165,10 @@ def build_problem(data):
             id=item["id"],
             course_id=item["course_id"],
             instructor_id=item["instructor_id"],
-            session_type=SessionType(item["session_type"]),
+            kind=item["kind"],
+            batches=item["batches"],
             duration=item["duration"],
-            group_id=item.get("group_id")
+            group=item.get("group")
         )
         for item in data["sessions"]
     ]
@@ -179,4 +197,3 @@ def load_problem(file_path):
 def load_sample_problem():
     data = get_sample_data()
     return build_problem(data)
-

@@ -1,9 +1,8 @@
-
 import unittest
 
 from scheduler.data.loader import load_sample_problem
 from scheduler.core.placement_generator import generate_placements
-from scheduler.models.time_slot import Day
+from scheduler.models.time_slot import Day, TIME_SLOTS, END_TIME
 from scheduler.models.room import Room, RoomType
 
 
@@ -35,7 +34,7 @@ class TestPlacementGenerator(unittest.TestCase):
         )
 
         for placement in placements:
-            self.assertEqual(placement.room_id, "H01")
+            self.assertEqual(placement.room, "H01")
 
     def test_practical_room_type(self):
         placements = generate_placements(
@@ -43,7 +42,7 @@ class TestPlacementGenerator(unittest.TestCase):
         )
 
         for placement in placements:
-            self.assertEqual(placement.room_id, "L01")
+            self.assertEqual(placement.room, "L01")
 
     def test_valid_time_slots(self):
         placements = generate_placements(
@@ -51,8 +50,14 @@ class TestPlacementGenerator(unittest.TestCase):
         )
 
         for placement in placements:
-            self.assertTrue(
-                0 <= placement.start_slot <= 6
+
+            self.assertIn(
+                placement.start, TIME_SLOTS
+            )
+
+            self.assertLessEqual(
+                placement.start + self.theory.duration * 60,
+                END_TIME
             )
 
     def test_all_days(self):
@@ -62,7 +67,10 @@ class TestPlacementGenerator(unittest.TestCase):
 
         days = {placement.day for placement in placements}
 
-        self.assertEqual(days, set(Day))
+        self.assertEqual(
+            days,
+            {day.value for day in Day}
+        )
 
     def test_multiple_halls(self):
         rooms = self.rooms + [

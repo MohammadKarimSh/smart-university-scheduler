@@ -1,4 +1,3 @@
-
 import unittest
 
 from scheduler.data.loader import build_problem
@@ -41,7 +40,7 @@ class TestLoader(unittest.TestCase):
 
         self.assertEqual(
             problem.instructors[0].availability[Day.SUNDAY],
-            {0, 1, 2}
+            {510, 570, 630}
         )
 
     def test_duplicate_id(self):

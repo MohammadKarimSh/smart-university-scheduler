@@ -1,6 +1,6 @@
-from ..models.time_slot import Day
+from ..models.time_slot import Day, TIME_SLOTS, END_TIME
 from ..models.placement import Placement
-from ..models.session import Session, SessionType
+from ..models.session import Session
 from ..models.room import Room, RoomType
 
 
@@ -11,20 +11,26 @@ def generate_placements(
 
     placements = []
 
-    if session.session_type == SessionType.THEORY:
+    if session.kind == "theory":
         required_room_type = RoomType.HALL
     else:
         required_room_type = RoomType.LAB
 
+    duration_minutes = session.duration * 60
+
     for day in Day:
-        for start_slot in range(9 - session.duration + 1):
+        for start in TIME_SLOTS:
+
+            if start + duration_minutes > END_TIME:
+                continue
+
             for room in rooms:
 
                 if room.room_type == required_room_type:
                     placement = Placement(
-                        day=day,
-                        start_slot=start_slot,
-                        room_id=room.id
+                        day=day.value,
+                        start=start,
+                        room=room.id
                     )
 
                     placements.append(placement)
