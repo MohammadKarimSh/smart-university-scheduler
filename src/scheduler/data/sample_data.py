@@ -1,19 +1,21 @@
+from ..models.time_slot import TIME_SLOTS
+
 
 def get_sample_data():
     return {
         "cohorts": [
-            {"id": "AI4", "year": 4, "specialization": "AI"}
+            {"id": "Y4-AI", "year": 4, "specialization": "AI"}
         ],
 
         "groups": [
-            {"id": "AI4-G1", "cohort_id": "AI4"}
+            {"id": "Y4-AI-G1", "cohort_id": "Y4-AI"}
         ],
 
         "courses": [
             {
                 "id": "C01",
                 "name": "Search Algorithms",
-                "cohort_id": "AI4"
+                "cohort_ids": ["Y4-AI"]
             }
         ],
 
@@ -31,16 +33,18 @@ def get_sample_data():
                 "id": "S01",
                 "course_id": "C01",
                 "instructor_id": "I01",
-                "session_type": "Theory",
+                "kind": "theory",
+                "batches": ["Y4-AI"],
                 "duration": 3
             },
             {
                 "id": "S02",
                 "course_id": "C01",
                 "instructor_id": "I01",
-                "session_type": "Practical",
+                "kind": "lab",
+                "batches": ["Y4-AI"],
                 "duration": 2,
-                "group_id": "AI4-G1"
+                "group": "Y4-AI-G1"
             }
         ]
     }
@@ -54,14 +58,14 @@ def get_medium_data():
     data = get_sample_data()
 
     data["groups"].append({
-        "id": "AI4-G2",
-        "cohort_id": "AI4"
+        "id": "Y4-AI-G2",
+        "cohort_id": "Y4-AI"
     })
 
     data["courses"].append({
         "id": "C02",
         "name": "Database",
-        "cohort_id": "AI4"
+        "cohort_ids": ["Y4-AI"]
     })
 
     data["instructors"].append({
@@ -74,32 +78,36 @@ def get_medium_data():
             "id": "S03",
             "course_id": "C01",
             "instructor_id": "I01",
-            "session_type": "Practical",
+            "kind": "lab",
+            "batches": ["Y4-AI"],
             "duration": 2,
-            "group_id": "AI4-G2"
+            "group": "Y4-AI-G2"
         },
         {
             "id": "S04",
             "course_id": "C02",
             "instructor_id": "I02",
-            "session_type": "Theory",
+            "kind": "theory",
+            "batches": ["Y4-AI"],
             "duration": 3
         },
         {
             "id": "S05",
             "course_id": "C02",
             "instructor_id": "I02",
-            "session_type": "Practical",
+            "kind": "lab",
+            "batches": ["Y4-AI"],
             "duration": 2,
-            "group_id": "AI4-G1"
+            "group": "Y4-AI-G1"
         },
         {
             "id": "S06",
             "course_id": "C02",
             "instructor_id": "I02",
-            "session_type": "Practical",
+            "kind": "lab",
+            "batches": ["Y4-AI"],
             "duration": 2,
-            "group_id": "AI4-G2"
+            "group": "Y4-AI-G2"
         }
     ])
 
@@ -133,7 +141,7 @@ def get_hard_data():
     for specialization in ["AI", "SE", "NET"]:
         for year in [4, 5]:
 
-            cohort_id = f"{specialization}{year}"
+            cohort_id = f"Y{year}-{specialization}"
             instructor_id = f"I-{cohort_id}"
 
             data["cohorts"].append({
@@ -143,15 +151,15 @@ def get_hard_data():
             })
 
             if year == 4:
-                days = ["Sunday", "Monday"]
+                days = ["Sun", "Mon"]
             else:
-                days = ["Tuesday", "Wednesday"]
+                days = ["Tue", "Wed"]
 
             data["instructors"].append({
                 "id": instructor_id,
                 "name": f"Dr. {cohort_id}",
                 "availability": {
-                    day: list(range(9))
+                    day: list(TIME_SLOTS)
                     for day in days
                 }
             })
@@ -169,14 +177,15 @@ def get_hard_data():
                 data["courses"].append({
                     "id": course_id,
                     "name": f"Course {course_id}",
-                    "cohort_id": cohort_id
+                    "cohort_ids": [cohort_id]
                 })
 
                 data["sessions"].append({
                     "id": f"{course_id}-T",
                     "course_id": course_id,
                     "instructor_id": instructor_id,
-                    "session_type": "Theory",
+                    "kind": "theory",
+                    "batches": [cohort_id],
                     "duration": 3
                 })
 
@@ -185,9 +194,10 @@ def get_hard_data():
                         "id": f"{course_id}-P{g}",
                         "course_id": course_id,
                         "instructor_id": instructor_id,
-                        "session_type": "Practical",
+                        "kind": "lab",
+                        "batches": [cohort_id],
                         "duration": 2,
-                        "group_id": f"{cohort_id}-G{g}"
+                        "group": f"{cohort_id}-G{g}"
                     })
 
     return data
@@ -197,7 +207,7 @@ def get_impossible_data():
     data = get_sample_data()
 
     data["instructors"][0]["availability"] = {
-        "Sunday": [0, 1, 2]
+        "Sun": [510, 570, 630]
     }
 
     return data
