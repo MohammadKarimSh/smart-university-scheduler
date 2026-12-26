@@ -1,10 +1,9 @@
 from ..models.room import RoomType
-from ..models.session import SessionType
 
 
 def _slots(session, placement) -> set[int]:
-    """One-hour slots the session occupies (slot 0 = 08:30)."""
-    return set(range(placement.start_slot, placement.start_slot + session.duration))
+    """Start minutes of the one-hour slots the session occupies (510 = 08:30)."""
+    return set(range(placement.start, placement.start + session.duration * 60, 60))
 
 
 def _overlaps(s1, p1, s2, p2) -> bool:
@@ -20,12 +19,12 @@ def _is_available(resource, day, slots) -> bool:
 
 def _placement_errors(session, placement, problem) -> list[str]:
     """Rules that depend on this session alone."""
-    room = next((r for r in problem.rooms if r.id == placement.room_id), None)
+    room = next((r for r in problem.rooms if r.id == placement.room), None)
     if room is None:
-        return [f"[room] {session.id}: unknown room {placement.room_id}"]
+        return [f"[room] {session.id}: unknown room {placement.room}"]
 
     errors = []
-    required = RoomType.HALL if session.session_type == SessionType.THEORY else RoomType.LAB
+    required = RoomType.HALL if session.kind == "theory" else RoomType.LAB
     if room.room_type != required:
         errors.append(f"[room-type] {session.id}: needs a {required.value}, got {room.id}")
 
@@ -47,9 +46,9 @@ def _conflict_errors(s1, p1, s2, p2) -> list[str]:
         return []
     errors = []
     if s1.instructor_id == s2.instructor_id:
-        errors.append(f"[instructor] {s1.id} conflicts with {s2.id} on {p1.day.value}")
-    if p1.room_id == p2.room_id:
-        errors.append(f"[room] {s1.id} conflicts with {s2.id} on {p1.day.value}")
+        errors.append(f"[instructor] {s1.id} conflicts with {s2.id} on {p1.day}")
+    if p1.room == p2.room:
+        errors.append(f"[room] {s1.id} conflicts with {s2.id} on {p1.day}")
     return errors
 
 

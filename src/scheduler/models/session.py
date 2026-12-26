@@ -1,5 +1,4 @@
-from dataclasses import dataclass
-
+from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class Session:
@@ -10,3 +9,4 @@ class Session:
     batches: list[str]
     duration: int
     group: str | None = None
+    batches: list[str] = field(hash=False)
