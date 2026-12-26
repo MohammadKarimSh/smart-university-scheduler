@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
 
-@dataclass
+@dataclass(frozen=True, eq=False)
 class Session:
     id: str
     course_id: str
