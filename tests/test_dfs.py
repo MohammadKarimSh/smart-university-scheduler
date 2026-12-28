@@ -1,5 +1,9 @@
+import os
+import sys
 import unittest
 from types import SimpleNamespace
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
 
 from scheduler.algorithms.dfs import solve, SearchStats
 from scheduler.models.room import Room, RoomType
@@ -40,7 +44,7 @@ class TestDFS(unittest.TestCase):
             return not any((o.day, o.start) == (p.day, p.start)
                            for o in state.assigned.values())
 
-        # make A choose before B even though B is more restricted
+        # prevent B from taking the same time as A to force backtracking
         def check_b_free(s, p, state):
             if s.id == "B" and "A" in state.assigned:
                 a = state.assigned["A"]

@@ -7,10 +7,10 @@ from ..core.placement_generator import generate_placements
 
 
 @dataclass
-class SearchStats:
-    generated: int = 0    # candidate placements that passed all constraints
-    expanded: int = 0     # partial schedules we tried to extend
-    backtracks: int = 0   # assignments we had to undo
+class SearchStats:  # تسجيل الأرقام المطلوبة في تحليل الأداء
+    generated: int = 0    # كم موضع نجح في اجتياز القيود وأنشأ جدولاً جزئياً جديداً
+    expanded: int = 0     # كم مرة دخلنا لجدول جزئي وحاولنا إضافة جلسة جديدة
+    backtracks: int = 0   # كم مرة وصلنا لطريق مسدود واضطررنا للعودة للخلف
 
 
 def _default_state(problem):
@@ -27,16 +27,22 @@ def _default_checks():
 
 def solve(problem, stats=None, state=None, checks=None):
     """Return {session: placement} for all sessions, or None if impossible."""
+    # بتاخد القيم يلي انرسلت للاختبار أو بتاخد القيم الافتراضية الحقيقية
     stats = stats if stats is not None else SearchStats()
     state = state if state is not None else _default_state(problem)
     checks = checks if checks is not None else _default_checks()
 
-    candidates = [
-        (session, generate_placements(session, problem.rooms))
-        for session in problem.sessions
-    ]
+    candidates = []
+    for session in problem.sessions:
+        placements = generate_placements(session, problem.rooms)
+        candidates.append((session, placements))
+
     # hardest first: fewest options, then longest session
-    candidates.sort(key=lambda item: (len(item[1]), -item[0].duration))
+    def session_priority(item):
+        session, placements = item
+        return (len(placements), -session.duration)
+
+    candidates.sort(key=session_priority)
 
     def backtrack(index):
         if index == len(candidates):
