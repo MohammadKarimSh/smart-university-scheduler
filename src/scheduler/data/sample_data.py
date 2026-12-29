@@ -211,3 +211,37 @@ def get_impossible_data():
     }
 
     return data
+
+
+def get_backtrack_data():
+    """Solvable problem that forces DFS to backtrack.
+
+    Dr. Basel is available on Sunday only, with a gap at 12:30 (750):
+    08:30-12:30 and 13:30-16:30. He teaches a 3h theory and two 2h labs of
+    the same group, so the labs cannot overlap. If the theory is placed at
+    08:30 or 09:30, the two labs no longer fit. DFS tries those first and
+    must backtrack before it places the theory at 13:30.
+    """
+    data = get_sample_data()
+
+    data["courses"].append({
+        "id": "C02",
+        "name": "Database",
+        "cohort_ids": ["Y4-AI"]
+    })
+
+    data["instructors"][0]["availability"] = {
+        "Sun": [510, 570, 630, 690, 810, 870, 930]
+    }
+
+    data["sessions"].append({
+        "id": "S03",
+        "course_id": "C02",
+        "instructor_id": "I01",
+        "kind": "lab",
+        "batches": ["Y4-AI"],
+        "duration": 2,
+        "group": "Y4-AI-G1"
+    })
+
+    return data
