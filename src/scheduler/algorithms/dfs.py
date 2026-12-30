@@ -43,7 +43,12 @@ def solve(problem, stats=None, state=None, checks=None):
         return (len(placements), -session.duration)
 
     candidates.sort(key=session_priority)
-
+    
+     # fail fast: a session with no valid placement even in an empty schedule
+    for session, placements in candidates:
+        if not any(all(c(session, p, state) for c in checks) for p in placements):
+            return None
+        
     def backtrack(index):
         if index == len(candidates):
             return True
