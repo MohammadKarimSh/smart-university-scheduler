@@ -1,0 +1,193 @@
+{
+  "cohorts": [
+    { "id": "Y4-AI", "year": 4, "specialization": "AI" },
+    { "id": "Y4-SE", "year": 4, "specialization": "Software" },
+    { "id": "Y4-NET", "year": 4, "specialization": "Networks" },
+    { "id": "Y5-AI", "year": 5, "specialization": "AI" },
+    { "id": "Y5-SE", "year": 5, "specialization": "Software" },
+    { "id": "Y5-NET", "year": 5, "specialization": "Networks" }
+  ],
+  "groups": [
+    { "id": "Y4-AI-G1", "cohort_id": "Y4-AI" },
+    { "id": "Y4-AI-G2", "cohort_id": "Y4-AI" },
+    { "id": "Y4-SE-G1", "cohort_id": "Y4-SE" },
+    { "id": "Y4-SE-G2", "cohort_id": "Y4-SE" },
+    { "id": "Y4-NET-G1", "cohort_id": "Y4-NET" },
+    { "id": "Y4-NET-G2", "cohort_id": "Y4-NET" },
+    { "id": "Y5-AI-G1", "cohort_id": "Y5-AI" },
+    { "id": "Y5-AI-G2", "cohort_id": "Y5-AI" },
+    { "id": "Y5-SE-G1", "cohort_id": "Y5-SE" },
+    { "id": "Y5-SE-G2", "cohort_id": "Y5-SE" },
+    { "id": "Y5-NET-G1", "cohort_id": "Y5-NET" },
+    { "id": "Y5-NET-G2", "cohort_id": "Y5-NET" }
+  ],
+  "courses": [
+    { "id": "OS1", "name": "Operating Systems 1", "cohort_ids": ["Y4-AI", "Y4-SE", "Y4-NET"] },
+    { "id": "SE1", "name": "Software Engineering 1", "cohort_ids": ["Y4-AI", "Y4-SE", "Y4-NET"] },
+    { "id": "AI-SEARCH", "name": "Smart Search Algorithms", "cohort_ids": ["Y4-AI"] },
+    { "id": "COMP", "name": "Compilers", "cohort_ids": ["Y4-AI", "Y4-SE"] },
+    { "id": "WEB-APP", "name": "Web Applications", "cohort_ids": ["Y4-SE"] },
+    { "id": "NET-ADMIN", "name": "Network Administration", "cohort_ids": ["Y4-NET"] },
+    { "id": "NET-SEC", "name": "Network Security", "cohort_ids": ["Y4-NET"] },
+    { "id": "NLP", "name": "Natural Language Processing", "cohort_ids": ["Y5-AI"] },
+    { "id": "CV", "name": "Computer Vision", "cohort_ids": ["Y5-AI"] },
+    { "id": "SW-ARCH", "name": "Software Architecture", "cohort_ids": ["Y5-SE"] },
+    { "id": "QA-TEST", "name": "Software Quality & Testing", "cohort_ids": ["Y5-SE"] },
+    { "id": "DIST-SYS", "name": "Distributed Systems", "cohort_ids": ["Y5-SE", "Y5-NET"] },
+    { "id": "WIRELESS", "name": "Wireless & Mobile Networks", "cohort_ids": ["Y5-NET"] },
+    { "id": "CLOUD-NET", "name": "Cloud & SDN Networks", "cohort_ids": ["Y5-NET"] }
+  ],
+  "instructors": [
+    { "id": "DR-MUTHANNA", "name": "Dr. Muthanna Khader", "availability": { "Sun": [510, 570, 630, 690, 750, 810] } },
+    { "id": "DR-BASEL", "name": "Dr. Basel Al-Khatib", "availability": { "Sun": [510, 570, 630] } },
+    { "id": "DR-KHALED", "name": "Dr. Khaled Al-Masri", "availability": { "Sun": [510, 570, 630] } },
+    { "id": "DR-IMAD", "name": "Dr. Imad M. Al-Din", "availability": { "Sun": [510, 570, 630] } },
+    { "id": "DR-AMMAR", "name": "Dr. Ammar Al-Nahhas", "availability": { "Mon": [510, 570, 630] } },
+    { "id": "DR-TARIQ", "name": "Dr. Tariq Al-Homsi", "availability": { "Mon": [510, 570, 630] } },
+    { "id": "DR-SAEED", "name": "Dr. Saeed Abu Turab", "availability": { "Tue": [510, 570, 630] } },
+    { "id": "DR-NADIM", "name": "Dr. Nadim Al-Rifai", "availability": { "Wed": [510, 570, 630, 690, 750, 810] } },
+    { "id": "DR-FADI", "name": "Dr. Fadi Al-Saeed", "availability": { "Wed": [510, 570, 630] } },
+    { "id": "DR-GEORGE", "name": "Dr. George Karraz", "availability": { "Wed": [510, 570, 630] } },
+    { "id": "DR-HASSAN", "name": "Dr. Hassan Al-Zoubi", "availability": { "Wed": [510, 570, 630] } },
+    { "id": "DR-MAZEN", "name": "Dr. Mazen Al-Khoury", "availability": { "Thu": [510, 570, 630] } },
+    { "id": "DR-RAMI", "name": "Dr. Rami Al-Sayed", "availability": { "Thu": [510, 570, 630] } },
+    { "id": "DR-WAEL", "name": "Dr. Wael Al-Mansour", "availability": { "Thu": [510, 570, 630] } },
+    { "id": "TA-GHUFRAN", "name": "Eng. Ghufran Kashou", "availability": { "Mon": [750, 810, 870, 930] } },
+    { "id": "TA-ISMAIL", "name": "Eng. Ismail Kryan", "availability": { "Tue": [750, 810, 870, 930], "Thu": [510, 570, 630, 690] } },
+    { "id": "TA-YOUSSEF", "name": "Eng. Youssef Al-Rifai", "availability": { "Wed": [510, 570, 630, 690], "Thu": [750, 810, 870, 930] } },
+    { "id": "TA-JOUD", "name": "Eng. Joud Murad", "availability": { "Wed": [750, 810, 870, 930] } },
+    { "id": "TA-OMAR", "name": "Eng. Omar Al-Halabi", "availability": { "Mon": [750, 810, 870, 930] } },
+    { "id": "TA-RANA", "name": "Eng. Rana Al-Shami", "availability": { "Mon": [750, 810, 870, 930], "Tue": [750, 810, 870, 930] } },
+    { "id": "TA-KARAM", "name": "Eng. Karam Al-Nasser", "availability": { "Wed": [510, 570, 630, 690] } },
+    { "id": "TA-MAYA", "name": "Eng. Maya Assaf", "availability": { "Sun": [510, 570, 630, 690], "Mon": [510, 570, 630, 690] } },
+    { "id": "TA-LINA", "name": "Eng. Lina Mansour", "availability": { "Sun": [510, 570, 630, 690], "Mon": [510, 570, 630, 690] } },
+    { "id": "TA-SAMER", "name": "Eng. Samer Al-Khatib", "availability": { "Sun": [510, 570, 630, 690], "Mon": [510, 570, 630, 690] } },
+    { "id": "TA-ZAIN", "name": "Eng. Zain Al-Abdeen", "availability": { "Tue": [510, 570, 630, 690] } },
+    { "id": "TA-DANA", "name": "Eng. Dana Al-Khatib", "availability": { "Tue": [510, 570, 630, 690] } },
+    { "id": "TA-BILAL", "name": "Eng. Bilal Al-Hafez", "availability": { "Tue": [510, 570, 630, 690] } }
+  ],
+  "rooms": [
+    {
+      "id": "H01",
+      "name": "Hall 1",
+      "room_type": "Hall",
+      "availability": {
+        "Sun": [510, 570, 630, 690, 750, 810],
+        "Mon": [510, 570, 630],
+        "Tue": [510, 570, 630],
+        "Wed": [510, 570, 630, 690, 750, 810],
+        "Thu": [510, 570, 630]
+      }
+    },
+    {
+      "id": "H16",
+      "name": "Hall 16",
+      "room_type": "Hall",
+      "availability": {
+        "Sun": [510, 570, 630, 690, 750, 810],
+        "Mon": [510, 570, 630],
+        "Wed": [510, 570, 630, 690, 750, 810],
+        "Thu": [510, 570, 630]
+      }
+    },
+    {
+      "id": "H22",
+      "name": "Hall 22",
+      "room_type": "Hall",
+      "availability": {
+        "Sun": [510, 570, 630, 690, 750, 810],
+        "Wed": [510, 570, 630, 690, 750, 810],
+        "Thu": [510, 570, 630]
+      }
+    },
+    {
+      "id": "LAB-F2",
+      "name": "Lab F2",
+      "room_type": "Lab",
+      "availability": {
+        "Sun": [510, 570, 630, 690],
+        "Mon": [510, 570, 630, 690, 750, 810, 870, 930, 990],
+        "Tue": [510, 570, 630, 690, 750, 810, 870, 930, 990],
+        "Wed": [510, 570, 630, 690, 750, 810, 870, 930, 990],
+        "Thu": [510, 570, 630, 690, 750, 810, 870, 930, 990]
+      }
+    },
+    {
+      "id": "LAB-C1",
+      "name": "Lab C1",
+      "room_type": "Lab",
+      "availability": {
+        "Sun": [510, 570, 630, 690],
+        "Mon": [510, 570, 630, 690, 750, 810, 870, 930, 990],
+        "Tue": [510, 570, 630, 690, 750, 810, 870, 930, 990],
+        "Wed": [510, 570, 630, 690, 750, 810, 870, 930, 990],
+        "Thu": [510, 570, 630, 690, 750, 810, 870, 930, 990]
+      }
+    },
+    {
+      "id": "LAB-N1",
+      "name": "Lab N1",
+      "room_type": "Lab",
+      "availability": {
+        "Sun": [510, 570, 630, 690],
+        "Mon": [510, 570, 630, 690, 750, 810, 870, 930, 990],
+        "Tue": [510, 570, 630, 690, 750, 810, 870, 930, 990],
+        "Wed": [510, 570, 630, 690, 750, 810, 870, 930, 990],
+        "Thu": [510, 570, 630, 690, 750, 810, 870, 930, 990]
+      }
+    }
+  ],
+  "sessions": [
+    { "id": "Y4-OS1-T", "course_id": "OS1", "instructor_id": "DR-MUTHANNA", "kind": "theory", "batches": ["Y4-AI", "Y4-SE", "Y4-NET"], "duration": 3 },
+    { "id": "Y4-AI-T", "course_id": "AI-SEARCH", "instructor_id": "DR-BASEL", "kind": "theory", "batches": ["Y4-AI"], "duration": 3 },
+    { "id": "Y4-WEB-T", "course_id": "WEB-APP", "instructor_id": "DR-KHALED", "kind": "theory", "batches": ["Y4-SE"], "duration": 3 },
+    { "id": "Y4-NETADM-T", "course_id": "NET-ADMIN", "instructor_id": "DR-IMAD", "kind": "theory", "batches": ["Y4-NET"], "duration": 3 },
+    { "id": "Y4-COMP-T", "course_id": "COMP", "instructor_id": "DR-AMMAR", "kind": "theory", "batches": ["Y4-AI", "Y4-SE"], "duration": 3 },
+    { "id": "Y4-NETSEC-T", "course_id": "NET-SEC", "instructor_id": "DR-TARIQ", "kind": "theory", "batches": ["Y4-NET"], "duration": 3 },
+    { "id": "Y4-SE1-T", "course_id": "SE1", "instructor_id": "DR-SAEED", "kind": "theory", "batches": ["Y4-AI", "Y4-SE", "Y4-NET"], "duration": 3 },
+
+    { "id": "Y5-DIST-T", "course_id": "DIST-SYS", "instructor_id": "DR-NADIM", "kind": "theory", "batches": ["Y5-SE", "Y5-NET"], "duration": 3 },
+    { "id": "Y5-WIRE-T", "course_id": "WIRELESS", "instructor_id": "DR-FADI", "kind": "theory", "batches": ["Y5-NET"], "duration": 3 },
+    { "id": "Y5-NLP-T", "course_id": "NLP", "instructor_id": "DR-GEORGE", "kind": "theory", "batches": ["Y5-AI"], "duration": 3 },
+    { "id": "Y5-ARCH-T", "course_id": "SW-ARCH", "instructor_id": "DR-HASSAN", "kind": "theory", "batches": ["Y5-SE"], "duration": 3 },
+    { "id": "Y5-CV-T", "course_id": "CV", "instructor_id": "DR-MAZEN", "kind": "theory", "batches": ["Y5-AI"], "duration": 3 },
+    { "id": "Y5-QA-T", "course_id": "QA-TEST", "instructor_id": "DR-RAMI", "kind": "theory", "batches": ["Y5-SE"], "duration": 3 },
+    { "id": "Y5-CLOUD-T", "course_id": "CLOUD-NET", "instructor_id": "DR-WAEL", "kind": "theory", "batches": ["Y5-NET"], "duration": 3 },
+
+    { "id": "Y4-AI-SEARCH-P1", "course_id": "AI-SEARCH", "instructor_id": "TA-GHUFRAN", "kind": "lab", "batches": ["Y4-AI"], "duration": 2, "group": "Y4-AI-G1" },
+    { "id": "Y4-AI-SEARCH-P2", "course_id": "AI-SEARCH", "instructor_id": "TA-GHUFRAN", "kind": "lab", "batches": ["Y4-AI"], "duration": 2, "group": "Y4-AI-G2" },
+    { "id": "Y4-AI-COMP-P1", "course_id": "COMP", "instructor_id": "TA-ISMAIL", "kind": "lab", "batches": ["Y4-AI"], "duration": 2, "group": "Y4-AI-G1" },
+    { "id": "Y4-AI-COMP-P2", "course_id": "COMP", "instructor_id": "TA-ISMAIL", "kind": "lab", "batches": ["Y4-AI"], "duration": 2, "group": "Y4-AI-G2" },
+    { "id": "Y4-AI-OS1-P1", "course_id": "OS1", "instructor_id": "TA-YOUSSEF", "kind": "lab", "batches": ["Y4-AI"], "duration": 2, "group": "Y4-AI-G1" },
+    { "id": "Y4-AI-OS1-P2", "course_id": "OS1", "instructor_id": "TA-YOUSSEF", "kind": "lab", "batches": ["Y4-AI"], "duration": 2, "group": "Y4-AI-G2" },
+    { "id": "Y4-SE-WEB-P1", "course_id": "WEB-APP", "instructor_id": "TA-OMAR", "kind": "lab", "batches": ["Y4-SE"], "duration": 2, "group": "Y4-SE-G1" },
+    { "id": "Y4-SE-WEB-P2", "course_id": "WEB-APP", "instructor_id": "TA-OMAR", "kind": "lab", "batches": ["Y4-SE"], "duration": 2, "group": "Y4-SE-G2" },
+    { "id": "Y4-SE-COMP-P1", "course_id": "COMP", "instructor_id": "TA-ISMAIL", "kind": "lab", "batches": ["Y4-SE"], "duration": 2, "group": "Y4-SE-G1" },
+    { "id": "Y4-SE-COMP-P2", "course_id": "COMP", "instructor_id": "TA-ISMAIL", "kind": "lab", "batches": ["Y4-SE"], "duration": 2, "group": "Y4-SE-G2" },
+    { "id": "Y4-SE-SE1-P1", "course_id": "SE1", "instructor_id": "TA-JOUD", "kind": "lab", "batches": ["Y4-SE"], "duration": 2, "group": "Y4-SE-G1" },
+    { "id": "Y4-SE-SE1-P2", "course_id": "SE1", "instructor_id": "TA-JOUD", "kind": "lab", "batches": ["Y4-SE"], "duration": 2, "group": "Y4-SE-G2" },
+    { "id": "Y4-NET-ADM-P1", "course_id": "NET-ADMIN", "instructor_id": "TA-RANA", "kind": "lab", "batches": ["Y4-NET"], "duration": 2, "group": "Y4-NET-G1" },
+    { "id": "Y4-NET-ADM-P2", "course_id": "NET-ADMIN", "instructor_id": "TA-RANA", "kind": "lab", "batches": ["Y4-NET"], "duration": 2, "group": "Y4-NET-G2" },
+    { "id": "Y4-NET-SEC-P1", "course_id": "NET-SEC", "instructor_id": "TA-RANA", "kind": "lab", "batches": ["Y4-NET"], "duration": 2, "group": "Y4-NET-G1" },
+    { "id": "Y4-NET-SEC-P2", "course_id": "NET-SEC", "instructor_id": "TA-RANA", "kind": "lab", "batches": ["Y4-NET"], "duration": 2, "group": "Y4-NET-G2" },
+    { "id": "Y4-NET-OS1-P1", "course_id": "OS1", "instructor_id": "TA-KARAM", "kind": "lab", "batches": ["Y4-NET"], "duration": 2, "group": "Y4-NET-G1" },
+    { "id": "Y4-NET-OS1-P2", "course_id": "OS1", "instructor_id": "TA-KARAM", "kind": "lab", "batches": ["Y4-NET"], "duration": 2, "group": "Y4-NET-G2" },
+
+    { "id": "Y5-AI-NLP-P1", "course_id": "NLP", "instructor_id": "TA-MAYA", "kind": "lab", "batches": ["Y5-AI"], "duration": 2, "group": "Y5-AI-G1" },
+    { "id": "Y5-AI-NLP-P2", "course_id": "NLP", "instructor_id": "TA-MAYA", "kind": "lab", "batches": ["Y5-AI"], "duration": 2, "group": "Y5-AI-G2" },
+    { "id": "Y5-AI-CV-P1", "course_id": "CV", "instructor_id": "TA-ZAIN", "kind": "lab", "batches": ["Y5-AI"], "duration": 2, "group": "Y5-AI-G1" },
+    { "id": "Y5-AI-CV-P2", "course_id": "CV", "instructor_id": "TA-ZAIN", "kind": "lab", "batches": ["Y5-AI"], "duration": 2, "group": "Y5-AI-G2" },
+    { "id": "Y5-SE-ARCH-P1", "course_id": "SW-ARCH", "instructor_id": "TA-LINA", "kind": "lab", "batches": ["Y5-SE"], "duration": 2, "group": "Y5-SE-G1" },
+    { "id": "Y5-SE-ARCH-P2", "course_id": "SW-ARCH", "instructor_id": "TA-LINA", "kind": "lab", "batches": ["Y5-SE"], "duration": 2, "group": "Y5-SE-G2" },
+    { "id": "Y5-SE-QA-P1", "course_id": "QA-TEST", "instructor_id": "TA-DANA", "kind": "lab", "batches": ["Y5-SE"], "duration": 2, "group": "Y5-SE-G1" },
+    { "id": "Y5-SE-QA-P2", "course_id": "QA-TEST", "instructor_id": "TA-DANA", "kind": "lab", "batches": ["Y5-SE"], "duration": 2, "group": "Y5-SE-G2" },
+    { "id": "Y5-SE-DIST-P1", "course_id": "DIST-SYS", "instructor_id": "TA-LINA", "kind": "lab", "batches": ["Y5-SE"], "duration": 2, "group": "Y5-SE-G1" },
+    { "id": "Y5-SE-DIST-P2", "course_id": "DIST-SYS", "instructor_id": "TA-LINA", "kind": "lab", "batches": ["Y5-SE"], "duration": 2, "group": "Y5-SE-G2" },
+    { "id": "Y5-NET-WIRE-P1", "course_id": "WIRELESS", "instructor_id": "TA-SAMER", "kind": "lab", "batches": ["Y5-NET"], "duration": 2, "group": "Y5-NET-G1" },
+    { "id": "Y5-NET-WIRE-P2", "course_id": "WIRELESS", "instructor_id": "TA-SAMER", "kind": "lab", "batches": ["Y5-NET"], "duration": 2, "group": "Y5-NET-G2" },
+    { "id": "Y5-NET-CLOUD-P1", "course_id": "CLOUD-NET", "instructor_id": "TA-BILAL", "kind": "lab", "batches": ["Y5-NET"], "duration": 2, "group": "Y5-NET-G1" },
+    { "id": "Y5-NET-CLOUD-P2", "course_id": "CLOUD-NET", "instructor_id": "TA-BILAL", "kind": "lab", "batches": ["Y5-NET"], "duration": 2, "group": "Y5-NET-G2" },
+    { "id": "Y5-NET-DIST-P1", "course_id": "DIST-SYS", "instructor_id": "TA-SAMER", "kind": "lab", "batches": ["Y5-NET"], "duration": 2, "group": "Y5-NET-G1" },
+    { "id": "Y5-NET-DIST-P2", "course_id": "DIST-SYS", "instructor_id": "TA-SAMER", "kind": "lab", "batches": ["Y5-NET"], "duration": 2, "group": "Y5-NET-G2" }
+  ]
+}
